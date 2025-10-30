@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jaikumar V - Portfolio</title>
+
+  
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background: black;
+      color: aqua;
+      padding-top: 120px;
+      font-size: 18px;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    :target::before {
+      content: "";
+      display: block;
+      height: 100px;
+      margin-top: -100px;
+    }
+
+    #bgCanvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: -1;
+    }
+
+    nav {
+      background-color: rgba(0, 0, 0, 0.7);
+      padding: 20px 30px 10px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+      backdrop-filter: blur(8px);
+      text-align: center;
+    }
+
+    .nav-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    nav h1 {
+      margin: 0;
+      font-size: 26px;
+      color: aqua;
+      font-weight: bold;
+    }
+
+    nav ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    nav li {
+      list-style: none;
+    }
+
+    
+    nav a {
+      background-color: transparent;
+      color: aqua;
+      border: 2px solid aqua;
+      padding: 8px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+
+    nav a:hover,
+    nav a:focus {
+      background-color: aqua;
+      color: black;
+      box-shadow: 0 0 12px aqua;
+      outline: none;
+    }
+
+    section {
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 30px 40px;
+      background-color: rgba(0, 0, 0, 0.6);
+      border-radius: 15px;
+      box-shadow: 0 4px 30px rgba(0,255,255,0.1);
+    }
+
+    h2 {
+      color: yellow;
+      margin-bottom: 15px;
+      border-bottom: 1px solid aqua;
+      padding-bottom: 8px;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    p, li {
+      line-height: 1.6;
+    }
+
+    .profile-img {
+      display: block;
+      margin: 0 auto 20px;
+      width: 200px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid aqua;
+      box-shadow: 0 0 25px aqua;
+    }
+
+    .project-card {
+      background-color: rgba(0, 255, 255, 0.08);
+      border: 1px solid aqua;
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 20px;
+      box-shadow: 0 0 18px rgba(0, 255, 255, 0.2);
+      transition: all 0.3s ease-in-out;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
+    }
+
+    .skill-buttons {
+      margin: 10px 0;
+    }
+
+    .skill-buttons button {
+      background-color: transparent;
+      color: aqua;
+      border: 2px solid aqua;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.3s ease;
+    }
+
+    .skill-buttons button:hover {
+      background-color: aqua;
+      color: black;
+      box-shadow: 0 0 10px aqua;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: rgba(0, 0, 0, 0.7);
+      font-size: 14px;
+      color: #ccc;
+      backdrop-filter: blur(8px);
+      margin-top: 40px;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding-top: 100px;
+        font-size: 16px;
+      }
+
+      nav {
+        padding: 15px 20px 10px;
+      }
+
+      nav h1 {
+        font-size: 22px;
+      }
+
+      nav ul {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      nav a {
+        font-size: 16px;
+        padding: 10px 14px;
+      }
+
+      section {
+        max-width: 90%;
+        margin: 30px auto;
+        padding: 20px;
+        border-radius: 12px;
+      }
+
+      h2 {
+        font-size: 22px;
+        margin-bottom: 12px;
+      }
+
+      .profile-img {
+        width: 140px;
+        height: 140px;
+        margin-bottom: 15px;
+        border-width: 2px;
+      }
+
+      .project-card {
+        padding: 15px;
+        font-size: 15px;
+      }
+
+      .skill-buttons button {
+        font-size: 14px;
+        padding: 6px 12px;
+      }
+
+      footer {
+        font-size: 12px;
+        padding: 15px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="bgCanvas"></canvas>
+
+<nav>
+  <div class="nav-container">
+    <h1>Jaikumar V</h1>
+    <ul>
+      <li><a href="#Profile">Profile</a></li>
+      <li><a href="#Education">Education</a></li>
+      <li><a href="#TechnicalSkills">Technical Skills</a></li>
+      <li><a href="#Projects">Projects</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section id="Profile">
+  <h2>Profile</h2>
+  <img src="photo.jpeg" alt="Jaikumar V" class="profile-img" />
+  <p>
+    I'm a passionate Computer Science Engineering student, experienced in front-end technologies like 
+    HTML, CSS, and JavaScript. I'm currently expanding my skills in back-end development to become a 
+    full-stack developer.
+  </p>
+</section>
+
+<section id="Education">
+  <h2>Education</h2>
+  <p><strong>BE - Computer Science and Engineering</strong><br />
+    Mahendra Institute of Technology (2022 - 2026)<br />
+    <strong>CGPA:</strong> 8.11</p>
+
+  <p><strong>Higher Secondary Education</strong><br />
+    Variyar Higher Secondary School<br />
+    <strong>Percentage:</strong> 70%</p>
+
+  <p><strong>SSLC</strong><br />
+    Variyar Higher Secondary School<br />
+    <strong>Percentage:</strong> 86.8%</p>
+</section>
+
+<section id="TechnicalSkills">
+  <h2>Technical Skills</h2>
+
+  <div class="skill-buttons">
+    <button>HTML & CSS</button>
+  </div>
+  
+  <div class="skill-buttons">
+    <button>Java</button>
+  </div>
+  
+  <div class="skill-buttons">
+    <button>MySQL</button>
+  </div>
+  
+  <div class="skill-buttons">
+    <button>MS Office Suite</button>
+  </div>
+</section>
+
+<section>
+  <h2>Languages</h2>
+  <ul>
+    <li>English</li>
+    <li>Tamil</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Awards and Recognition</h2>
+  <ul>
+    <li>NPTEL (Programming in Java)</li>
+    <li>Presentation on Blockchain</li>
+    <li>Python Programming Workshop</li>
+    <li>Recruitment ACE</li>
+    <li>Digital 101</li>
+  </ul>
+</section>
+
+<section id="Projects">
+  <h2>Projects</h2>
+
+  <div class="project-card">
+    <h3>Student Attendance Management System</h3>
+    <p>A web-based system that allows teachers to mark attendance and students to track their daily attendance and performance.</p>
+    <p><strong>Technologies Used:</strong> HTML, CSS, Java, MySQL</p>
+    <ul>
+      <li>Secure login for teachers</li>
+      <li>Daily attendance records</li>
+      <li>Real-time percentage calculations</li>
+      <li>Excel/CSV export functionality</li>
+    </ul>
+  </div>
+
+  <div class="project-card">
+    <h3>Fake Website Detection</h3>
+    <p>A project aimed to detect and alert users about potential phishing or fake websites using machine learning and rule-based methods.</p>
+  </div>
+
+  <div class="project-card">
+    <h3>Waste Food Management</h3>
+    <p>A conceptual application for minimizing food waste by redistributing surplus food to people in need via real-time tracking and notifications.</p>
+  </div>
+</section>
+
+
+
+<footer>
+  &copy; 2025 Jaikumar V | Portfolio Website
+</footer>
+
+<script>
+  const canvas = document.getElementById('bgCanvas');
+  const ctx = canvas.getContext('2d');
+
+  let stars = [];
+  let w, h;
+
+  function init() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+    stars = [];
+    for (let i = 0; i < 300; i++) {
+      stars.push({
+        x: Math.random() * w - w/2,
+        y: Math.random() * h - h/2,
+        z: Math.random() * w,
+      });
+    }
+  }
+
+  function draw() {
+    ctx.fillStyle = 'black';
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = 'aqua';
+    for (let star of stars) {
+      star.z -= 2;
+      if (star.z <= 0) star.z = w;
+      let k = 128.0 / star.z;
+      let sx = star.x * k + w / 2;
+      let sy = star.y * k + h / 2;
+      if (sx >= 0 && sx <= w && sy >= 0 && sy <= h) {
+        let size = (1 - star.z / w) * 3;
+        ctx.beginPath();
+        ctx.arc(sx, sy, size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+
+  window.addEventListener('resize', init);
+  init();
+  draw();
+</script>
+
+</body>
+</html>
